@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>درباره استیچ | میراث هنر خیاطی و ظرافت دست‌دوز</title>
+  <meta name="description" content="داستان پیدایش استودیو خیاطی استیچ، اصول شخصی‌دوزی بی‌نقص، استفاده از بهترین پارچه‌های ایتالیایی و تعهد ما به اصالت و وقار">
+  
+  <link rel="stylesheet" href="./assets/css/style.css">
+  
+  <meta property="og:title" content="درباره استودیو خیاطی و مد لوکس استیچ">
+  <meta property="og:description" content="آشنایی با تاریخچه، هنر دست استادکاران و استانداردهای کیفی برند استیچ">
+  <meta property="og:type" content="website">
+</head>
+<body>
+
+  <!-- Backdrop -->
+  <div class="drawer-backdrop"></div>
+
+  <!-- Header & Glass Navbar -->
+  <header class="site-header glass-nav">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">S</div>
+          <div>
+            <span class="gold-text">STITCH</span>
+            <span style="font-size: 0.8rem; display: block; color: var(--text-muted); font-weight: 500;">استودیو مد و خیاطی لوکس</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">صفحه اصلی</a></li>
+          <li><a href="products.html" class="nav-link">محصولات و کالکشن</a></li>
+          <li><a href="about.html" class="nav-link active">درباره استیچ</a></li>
+          <li><a href="contact.html" class="nav-link">تماس و سفارش تلگرام</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button onclick="toggleCartDrawer(true)" class="btn-icon cart-btn" title="سبد خرید" aria-label="سبد خرید">
+            🛍️
+            <span class="cart-count">۰</span>
+          </button>
+          
+          <a href="https://t.me/stitch_atelier" target="_blank" class="btn btn-telegram btn-sm">
+            ✈ پشتیبانی تلگرام
+          </a>
+
+          <button onclick="toggleMobileMenu(true)" class="btn-icon mobile-toggle" aria-label="منوی موبایل">
+            ☰
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-drawer">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <div class="brand-logo">
+          <div class="brand-icon">S</div>
+          <span class="gold-text">STITCH</span>
+        </div>
+        <button onclick="toggleMobileMenu(false)" class="btn-icon" style="width: 36px; height: 36px;">✕</button>
+      </div>
+
+      <ul style="display: flex; flex-direction: column; gap: 18px;">
+        <li><a href="index.html" class="nav-link" style="font-size: 1.1rem;">🏠 صفحه اصلی</a></li>
+        <li><a href="products.html" class="nav-link" style="font-size: 1.1rem;">👔 محصولات و کالکشن‌ها</a></li>
+        <li><a href="about.html" class="nav-link active" style="font-size: 1.1rem;">⚜️ درباره استیچ و هنر دوخت</a></li>
+        <li><a href="contact.html" class="nav-link" style="font-size: 1.1rem;">📞 تماس و سفارش اختصاصی تلگرام</a></li>
+      </ul>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <a href="https://t.me/stitch_atelier" target="_blank" class="btn btn-telegram">
+        ✈ پیام مستقیم در تلگرام
+      </a>
+      <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+        مشاوره استایل با طراحان ارشد
+      </p>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer">
+    <div class="cart-drawer-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 1.3rem;">🛍️</span>
+        <h3 style="font-size: 1.2rem; font-weight: 800;">سبد سفارشات شما</h3>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="btn-icon" style="width: 36px; height: 36px;">✕</button>
+    </div>
+
+    <div class="cart-items-list"></div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-total-row">
+        <span style="color: var(--text-secondary);">مجموع کل:</span>
+        <span class="cart-total-price" style="color: var(--gold-light);">۰ تومان</span>
+      </div>
+      <button onclick="checkoutCartViaTelegram()" class="btn btn-telegram" style="width: 100%;">
+        ✈ ثبت و نهایی‌سازی سفارش در تلگرام
+      </button>
+      <button onclick="toggleCartDrawer(false)" class="btn btn-outline btn-sm" style="width: 100%;">
+        بستن سبد
+      </button>
+    </div>
+  </div>
+
+  <!-- About Hero -->
+  <section style="padding: 60px 0 30px;">
+    <div class="container">
+      <div style="text-align: center; max-width: 760px; margin: 0 auto 50px;">
+        <span class="badge badge-gold">داستان برند استیچ</span>
+        <h1 style="font-size: 2.8rem; font-weight: 900; margin: 16px 0;">
+          هنر جاودان دوخت، احترامی به <span class="gold-text">شخصیت و هویت</span> شما
+        </h1>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8;">
+          استیچ در سال ۲۰۱۴ با یک آرمان ساده اما جسورانه متولد شد: خلق جامه‌هایی که فراتر از گذار ترندهای زودگذر، با اتکا به هنر دست استادکاران خیاط و ناب‌ترین پارچه‌های جهان، حس اعتمادبه‌نفس و شکوه را در هر لحظه جاری سازند.
+        </p>
+      </div>
+
+      <div class="glass-panel" style="padding: 40px; margin-bottom: 60px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;" class="modal-grid">
+          <div>
+            <span class="badge badge-blue" style="margin-bottom: 12px;">فلسفه طراحی ما</span>
+            <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 16px;">هر کوک، بیانیه‌ای از کمال</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px;">
+              در کارگاه‌های تخصصی استیچ، بیش از ۷۰ درصد مراحل آماده‌سازی یک کت و شلوار یا پالتو به صورت تمام دست‌دوز انجام می‌پذیرد. لایه‌دوزی‌های موی اسب طبیعی، دوخت جادکمه‌های ابریشمی با دست و اتوکشی‌های ارگونومیک، لباسی را خلق می‌کنند که مانند پوست دوم با بدن شما همگام می‌شود.
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+              ما معتقدیم خرید یک جامه سفارشی، تجربه‌ای اختصاصی و لذت‌بخش است؛ از این رو با تلفیق بستر نوین تلگرام، همراهی مستمر و گام‌به‌گام را برای همراهان وفادارمان به ارمغان آورده‌ایم.
+            </p>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-gold); box-shadow: var(--shadow-gold);">
+            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=800&auto=format&fit=crop" alt="کارگاه خیاطی استیچ" style="width: 100%; height: 380px; object-fit: cover;" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section style="padding: 30px 0 80px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-gold">مسیر افتخار و پیشرفت</span>
+        <h2>نقاط عطف استودیو استیچ</h2>
+        <p>بیش از یک دهه پایبندی به کیفیت بدون مصالحه</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-panel">
+            <span class="badge badge-gold">۲۰۱۴</span>
+            <h3 style="margin: 8px 0; font-weight: 700;">تأسیس آتلیه خیاطی شخصی‌دوزی در تهران</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+              آغاز به کار اولین کارگاه اختصاصی با تمرکز بر کت‌وشلوارهای دست‌دوز با الگوهای کلاسیک ناپلی و سویل رو.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-panel">
+            <span class="badge badge-blue">۲۰۱۸</span>
+            <h3 style="margin: 8px 0; font-weight: 700;">گسترش به خط تولید اکسسوری و چرم طبیعی دست‌دوز</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+              اضافه شدن کارگاه ساخت کیف و کفش‌های چرم اختصاصی برای تکمیل استایل تمام‌عیار مشتریان خاص.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-panel">
+            <span class="badge badge-gold">۲۰۲۲</span>
+            <h3 style="margin: 8px 0; font-weight: 700;">راه‌اندازی کالکشن بانوان و مانتوهای مزونی ابریشم</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+              معرفی لاین تخصصی بانوان با الهام از نقوش اصیل ایرانی و برش‌های مدرن بین‌المللی.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-panel">
+            <span class="badge badge-blue">۲۰۲۶</span>
+            <h3 style="margin: 8px 0; font-weight: 700;">سیستم هوشمند سفارش مستقیم و مشاوره در تلگرام</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+              تسهیل کامل دسترسی، استعلام آنی و ثبت سفارش‌های شخصی‌دوزی برای کلیه هموطنان در سراسر کشور و خارج از کشور.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section style="padding: 20px 0 80px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-gold">پرسش‌های پرتکرار</span>
+        <h2>پاسخ به سوالات شما درباره فرآیند سفارش و دوخت</h2>
+      </div>
+
+      <div class="faq-accordion" style="max-width: 840px; margin: 0 auto;">
+        <div class="faq-item glass-panel active">
+          <div class="faq-header">
+            <span>چگونه می‌توانم اندازه و سایز دقیق خود را ارسال کنم؟</span>
+            <span>✦</span>
+          </div>
+          <div class="faq-body">
+            پس از کلیک بر روی دکمه سفارش تلگرام یا ارسال فرم، کارشناس استایلینگ ما یک راهنمای تصویری گام‌به‌گام برای شما ارسال می‌کند. همچنین امکان تعیین وقت جهت اندازه‌گیری حضوری در عمارت استیچ تهران وجود دارد.
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel">
+          <div class="faq-header">
+            <span>مدت زمان آماده‌سازی و تحویل سفارشات چقدر است؟</span>
+            <span>✦</span>
+          </div>
+          <div class="faq-body">
+            برای محصولات آماده و کالکشن، ارسال در تهران همان روز و برای شهرستان‌ها ۲۴ الی ۴۸ ساعت زمان می‌برد. برای سفارشات دوخت اختصاصی (Bespoke)، زمان استاندارد بین ۴ الی ۷ روز کاری است.
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel">
+          <div class="faq-header">
+            <span>آیا امکان تغییر رنگ یا نوع پارچه وجود دارد؟</span>
+            <span>✦</span>
+          </div>
+          <div class="faq-body">
+            بله! بیش از ۱۰۰ کالیته پارچه مرغوب ایتالیایی و انگلیسی در آتلیه استیچ موجود است که تصاویر باکیفیت بالا از بافت و تنوع رنگ آن‌ها از طریق تلگرام برای شما ارسال می‌گردد.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 16px;">
+            <div class="brand-icon">S</div>
+            <span class="gold-text">STITCH LUXURY</span>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; max-width: 380px;">
+            استودیو استیچ؛ تلفیق هنر سنتی خیاطی و استانداردهای مد معاصر جهانی. کلیه محصولات با ضمانت اصالت متریال و دوخت شخصی‌دوزی ارائه می‌گردند.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <div class="footer-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="products.html">محصولات و کاتالوگ</a>
+            <a href="about.html">درباره استودیو استیچ</a>
+            <a href="contact.html">تماس و سفارش تلگرام</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>تماس با مشاور</h4>
+          <div class="footer-links">
+            <a href="https://t.me/stitch_atelier" target="_blank">کانال تلگرام استیچ</a>
+            <a href="https://t.me/stitch_atelier" target="_blank">مشاوره اختصاصی استایل</a>
+            <a href="contact.html">درخواست ملاقات حضوری</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>اطلاعات آتلیه</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 8px;">
+            📍 تهران، زعفرانیه، خیابان مقدس اردبیلی، پلاک ۴۸
+          </p>
+          <p style="color: var(--gold-light); font-size: 0.9rem; font-weight: 600;">
+            ✈ پشتیبانی تلگرام: @stitch_atelier
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© ۲۰۲۶ تمامی حقوق برای استودیو استیچ محفوظ است.</div>
+        <div style="color: var(--text-muted);">آماده استقرار مستقیم در GitHub Pages</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="./assets/js/products-data.js"></script>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

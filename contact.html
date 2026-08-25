@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تماس و سفارش اختصاصی تلگرام | استودیو استیچ</title>
+  <meta name="description" content="ثبت سفارش دوخت شخصی‌دوزی، استعلام قیمت، رزرو وقت پرو حضوری و ارتباط مستقیم با مشاوران استودیو استیچ در تلگرام">
+  
+  <link rel="stylesheet" href="./assets/css/style.css">
+  
+  <meta property="og:title" content="تماس و سفارش مستقیم تلگرام استودیو استیچ">
+  <meta property="og:description" content="فرم هوشمند ارسال سفارش دوخت و مشخصات به تلگرام پشتیبانی استیچ">
+  <meta property="og:type" content="website">
+</head>
+<body>
+
+  <!-- Backdrop -->
+  <div class="drawer-backdrop"></div>
+
+  <!-- Header & Glass Navbar -->
+  <header class="site-header glass-nav">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">S</div>
+          <div>
+            <span class="gold-text">STITCH</span>
+            <span style="font-size: 0.8rem; display: block; color: var(--text-muted); font-weight: 500;">استودیو مد و خیاطی لوکس</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">صفحه اصلی</a></li>
+          <li><a href="products.html" class="nav-link">محصولات و کالکشن</a></li>
+          <li><a href="about.html" class="nav-link">درباره استیچ</a></li>
+          <li><a href="contact.html" class="nav-link active">تماس و سفارش تلگرام</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button onclick="toggleCartDrawer(true)" class="btn-icon cart-btn" title="سبد خرید" aria-label="سبد خرید">
+            🛍️
+            <span class="cart-count">۰</span>
+          </button>
+          
+          <a href="https://t.me/stitch_atelier" target="_blank" class="btn btn-telegram btn-sm">
+            ✈ پشتیبانی تلگرام
+          </a>
+
+          <button onclick="toggleMobileMenu(true)" class="btn-icon mobile-toggle" aria-label="منوی موبایل">
+            ☰
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-drawer">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <div class="brand-logo">
+          <div class="brand-icon">S</div>
+          <span class="gold-text">STITCH</span>
+        </div>
+        <button onclick="toggleMobileMenu(false)" class="btn-icon" style="width: 36px; height: 36px;">✕</button>
+      </div>
+
+      <ul style="display: flex; flex-direction: column; gap: 18px;">
+        <li><a href="index.html" class="nav-link" style="font-size: 1.1rem;">🏠 صفحه اصلی</a></li>
+        <li><a href="products.html" class="nav-link" style="font-size: 1.1rem;">👔 محصولات و کالکشن‌ها</a></li>
+        <li><a href="about.html" class="nav-link" style="font-size: 1.1rem;">⚜️ درباره استیچ و هنر دوخت</a></li>
+        <li><a href="contact.html" class="nav-link active" style="font-size: 1.1rem;">📞 تماس و سفارش اختصاصی تلگرام</a></li>
+      </ul>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <a href="https://t.me/stitch_atelier" target="_blank" class="btn btn-telegram">
+        ✈ پیام مستقیم در تلگرام
+      </a>
+      <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+        پاسخگویی سریع کمتر از ۱۵ دقیقه
+      </p>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer">
+    <div class="cart-drawer-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 1.3rem;">🛍️</span>
+        <h3 style="font-size: 1.2rem; font-weight: 800;">سبد سفارشات شما</h3>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="btn-icon" style="width: 36px; height: 36px;">✕</button>
+    </div>
+
+    <div class="cart-items-list"></div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-total-row">
+        <span style="color: var(--text-secondary);">مجموع کل:</span>
+        <span class="cart-total-price" style="color: var(--gold-light);">۰ تومان</span>
+      </div>
+      <button onclick="checkoutCartViaTelegram()" class="btn btn-telegram" style="width: 100%;">
+        ✈ ثبت و نهایی‌سازی سفارش در تلگرام
+      </button>
+      <button onclick="toggleCartDrawer(false)" class="btn btn-outline btn-sm" style="width: 100%;">
+        بستن سبد
+      </button>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <section style="padding: 60px 0 20px;">
+    <div class="container">
+      <div style="text-align: center; max-width: 740px; margin: 0 auto 40px;">
+        <span class="badge badge-gold">سفارش‌گذاری و تماس</span>
+        <h1 style="font-size: 2.8rem; font-weight: 900; margin: 12px 0;">سفارش اختصاصی و ارتباط با مشاوران</h1>
+        <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8;">
+          فرم زیر را با جزئیات سفارش دلخواه خود تکمیل نمایید تا با یک کلیک، پیام آماده با ساختار استاندارد برای ادمین تلگرام استیچ ارسال شود و بلافاصله پیش‌فاکتور و زمانبندی پرو را دریافت کنید.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 36px; align-items: start;" class="hero-grid">
+        <!-- Interactive Order Form -->
+        <div class="order-builder-card glass-panel">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-glass);">
+            <span style="font-size: 1.5rem;">✈️</span>
+            <div>
+              <h3 style="font-size: 1.3rem; font-weight: 800;">فرم هوشمند سفارش مستقیم تلگرام</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">اطلاعات را وارد کنید و دکمه ارسال را بزنید</p>
+            </div>
+          </div>
+
+          <form onsubmit="handleCustomOrderSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">نام و نام خانوادگی *</label>
+                <input type="text" name="customerName" required class="form-control" placeholder="مثال: علی رضایی" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">شماره تماس (جهت هماهنگی) *</label>
+                <input type="tel" name="customerPhone" required class="form-control" placeholder="۰۹۱۲..." style="direction: ltr; text-align: right;" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">نوع محصول / سفارش *</label>
+                <select name="orderCategory" class="form-control" style="background: #0f172a;">
+                  <option value="کت و شلوار دست‌دوز شخصی‌دوزی">کت و شلوار دست‌دوز شخصی‌دوزی</option>
+                  <option value="مانتو و پالتوی ابریشمی زنانه">مانتو و پالتوی ابریشمی زنانه</option>
+                  <option value="پیراهن تاکسیدو و لباس مجلسی">پیراهن تاکسیدو و لباس مجلسی</option>
+                  <option value="کفش و اکسسوری چرم طبیعی">کفش و اکسسوری چرم طبیعی</option>
+                  <option value="طراحی و دوخت مدل اختصاصی جدید">طراحی و دوخت مدل اختصاصی جدید</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">انتخاب جنس و نوع پارچه</label>
+                <select name="fabricType" class="form-control" style="background: #0f172a;">
+                  <option value="پشم مرینوس سوپر ۱۶۰ ایتالیا">پشم مرینوس سوپر ۱۶۰ ایتالیا</option>
+                  <option value="ابریشم خالص و کرپ فرانسوی">ابریشم خالص و کرپ فرانسوی</option>
+                  <option value="کتان پنبه مصری Giza">کتان پنبه مصری Giza</option>
+                  <option value="چرم طبیعی دباغی گیاهی">چرم طبیعی دباغی گیاهی</option>
+                  <option value="نیاز به راهنمایی و مشاهده کالیته در تلگرام">نیاز به راهنمایی و مشاهده کالیته در تلگرام</option>
+                </select>
+              </div>
+
+              <div class="form-group form-full">
+                <label class="form-label">اولویت زمانبندی تحویل</label>
+                <select name="deliverySpeed" class="form-control" style="background: #0f172a;">
+                  <option value="عادی (۴ تا ۶ روز کاری با یک مرحله پرو)">عادی (۴ تا ۶ روز کاری با یک مرحله پرو)</option>
+                  <option value="فوری VIP (۲ تا ۳ روز کاری با هماهنگی اختصاصی)">فوری VIP (۲ تا ۳ روز کاری با هماهنگی اختصاصی)</option>
+                  <option value="تعیین وقت پرو حضوری در استودیو تهران">تعیین وقت پرو حضوری در استودیو تهران</option>
+                </select>
+              </div>
+
+              <div class="form-group form-full">
+                <label class="form-label">توضیحات تکمیلی، سایزهای تقریبی یا درخواست خاص</label>
+                <textarea name="orderNotes" rows="4" class="form-control" placeholder="قد، وزن، رنگ مدنظر، یا اگر تصویری از مدل دارید را در اینجا ذکر فرمایید..."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <button type="submit" class="btn btn-telegram" style="width: 100%; padding: 15px; font-size: 1.05rem;">
+                ✈ ارسال مستقیم مشخصات سفارش به تلگرام (@stitch_atelier)
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Contact Cards & Info -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="glass-panel" style="padding: 26px;">
+            <div style="font-size: 1.8rem; margin-bottom: 8px;">📍</div>
+            <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">عمارت مرکزی استیچ</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
+              تهران، زعفرانیه، خیابان مقدس اردبیلی، پلاک ۴۸، طبقه ۳ (پذیرش با هماهنگی قبلی)
+            </p>
+          </div>
+
+          <div class="glass-panel" style="padding: 26px;">
+            <div style="font-size: 1.8rem; margin-bottom: 8px;">⏰</div>
+            <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">ساعات پذیرش و پاسخگویی</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
+              شنبه تا پنج‌شنبه: ۱۰:۰۰ الی ۲۱:۰۰<br>
+              پشتیبانی آنلاین تلگرام: ۲۴ ساعته و هفت روز هفته
+            </p>
+          </div>
+
+          <div class="glass-panel" style="padding: 26px; border-color: rgba(34, 158, 217, 0.4);">
+            <div style="font-size: 1.8rem; margin-bottom: 8px;">✈️</div>
+            <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">ارتباط فوری با پشتیبان ارشد</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; margin-bottom: 14px;">
+              آی‌دی تلگرام: <strong style="color: var(--gold-light);">@stitch_atelier</strong>
+            </p>
+            <a href="https://t.me/stitch_atelier" target="_blank" class="btn btn-telegram btn-sm" style="width: 100%;">
+              ارسال پیام در تلگرام
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 16px;">
+            <div class="brand-icon">S</div>
+            <span class="gold-text">STITCH LUXURY</span>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; max-width: 380px;">
+            استودیو استیچ؛ تلفیق هنر سنتی خیاطی و استانداردهای مد معاصر جهانی. سفارش مستقیم تلگرام با ارسال رایگان و گارانتی پرو اختصاصی.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <div class="footer-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="products.html">محصولات و کاتالوگ</a>
+            <a href="about.html">درباره استودیو استیچ</a>
+            <a href="contact.html">تماس و سفارش تلگرام</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>تماس مستقیم</h4>
+          <div class="footer-links">
+            <a href="https://t.me/stitch_atelier" target="_blank">کانال تلگرام استیچ</a>
+            <a href="tel:02122003344">تلفن: ۰۲۱-۲۲۰۰۳۳۴۴</a>
+            <a href="mailto:info@stitch-atelier.com">ایمیل: info@stitch-atelier.com</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>اطلاعات استودیو</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 8px;">
+            📍 تهران، زعفرانیه، خیابان مقدس اردبیلی، پلاک ۴۸
+          </p>
+          <p style="color: var(--gold-light); font-size: 0.9rem; font-weight: 600;">
+            ✈ پشتیبانی تلگرام: @stitch_atelier
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© ۲۰۲۶ تمامی حقوق برای استودیو استیچ محفوظ است.</div>
+        <div style="color: var(--text-muted);">آماده استقرار مستقیم در GitHub Pages</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="./assets/js/products-data.js"></script>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
